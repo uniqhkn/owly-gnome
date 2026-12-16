@@ -15,6 +15,5 @@ from pathlib import Path
 metadata = json.loads(Path('extension/metadata.json').read_text())
 assert metadata['uuid'] == 'owly-quick-settings@owly.local'
 assert metadata['version'] == 4
-assert Path('patches/0001-cli-json-interface.patch').stat().st_size > 0
-print('Metadata and backend patch checks passed')
+print('Metadata checks passed')
 CHECK

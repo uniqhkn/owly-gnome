@@ -1,15 +1,13 @@
 # Owly backend setup
 
-The frontend calls the Owly CLI. Its JSON additions are distributed as a separate patch so this repository does not contain a duplicate of the whole Owly source tree.
+The frontend calls the Owly CLI. The JSON interface it needs was merged upstream in [t4t5/owly#128](https://github.com/t4t5/owly/pull/128), so stock upstream source is built without a patch.
 
-## Pinned base
+## Pinned commit
 
 - Upstream: https://github.com/t4t5/owly
-- Base commit: `21171d8f9a08bfa2c625a1fa338e877a67913e54`
-- Patch: `patches/0001-cli-json-interface.patch`
-- Changed files: `crates/owly-cli/src/{airdrop,main,radio}.rs`
+- Commit: `b611c3024924cf9fa20a048dfeaaafd3ce1e39c2`
 
-No radio daemon, Wi-Fi driver or AirDrop protocol state machine changes are included.
+Release 0.5.0 and older do not include `--json`. Installing one of them over this backend, for example through a distribution package update, makes the extension fail with `unexpected argument '--json'`. Any later release that includes #128 can replace this pinned build.
 
 ## Prerequisites
 
@@ -33,9 +31,9 @@ From the frontend repository root, without sudo:
 ./scripts/setup.sh
 ```
 
-The first command performs desktop/build prerequisite checks only. It does not download, patch, compile, contact the daemon, request sudo or change settings. It does not prove network access or native/runtime completeness.
+The first command performs desktop/build prerequisite checks only. It does not download, compile, contact the daemon, request sudo or change settings. It does not prove network access or native/runtime completeness.
 
-The second command clones the pinned backend into a versioned folder under `${XDG_CACHE_HOME:-$HOME/.cache}/owly-gnome/`, applies the supplied patch, runs CLI tests and builds release binaries. Only after successful tests/build does it invoke the upstream system installer using sudo, reload/start/restart owlyd and reload NetworkManager configuration. Then it installs/enables the extension for the current user. Log out and back in afterward.
+The second command clones the pinned backend into a versioned folder under `${XDG_CACHE_HOME:-$HOME/.cache}/owly-gnome/`, runs CLI tests and builds release binaries. Only after successful tests/build does it invoke the upstream system installer using sudo, reload/start/restart owlyd and reload NetworkManager configuration. Then it installs/enables the extension for the current user. Log out and back in afterward.
 
 This overwrites Owly's existing system installation paths and restarts its daemon. Turn off sharing first. The installer is not transactional: a system-install failure is reported, but already installed system files are not automatically rolled back. Removing the frontend does not uninstall Owly.
 
@@ -45,13 +43,13 @@ A different fresh clone location can be selected:
 ./scripts/setup.sh --work-dir /path/to/new/owly-backend
 ```
 
-For an existing checkout at the pinned base:
+For an existing checkout at the pinned commit:
 
 ```sh
 ./scripts/setup.sh --source /path/to/owly-backend
 ```
 
-Only clean sources or sources containing exactly this project's patch are accepted. Other tracked changes, untracked files, and the wrong base are rejected without resetting or cleaning the checkout. Repeating setup with exactly the supplied patch is supported.
+Only clean sources are accepted. Tracked changes, untracked files, and the wrong commit are rejected without resetting or cleaning the checkout. Repeating setup is supported.
 
 To test/build without changing system files:
 
@@ -68,9 +66,7 @@ Install Rust 1.88 or newer and upstream Owly's distribution-specific dependencie
 
 ```sh
 git clone https://github.com/t4t5/owly.git ../owly-backend
-git -C ../owly-backend checkout 21171d8f9a08bfa2c625a1fa338e877a67913e54
-git -C ../owly-backend apply --check "$PWD/patches/0001-cli-json-interface.patch"
-git -C ../owly-backend apply "$PWD/patches/0001-cli-json-interface.patch"
+git -C ../owly-backend checkout b611c3024924cf9fa20a048dfeaaafd3ce1e39c2
 cd ../owly-backend
 cargo build --release --locked -p owlyd -p owly-cli
 sudo sh packaging/install.sh owly
@@ -80,7 +76,7 @@ sudo systemctl restart owlyd
 sudo nmcli general reload conf
 ```
 
-The pinned checkout is detached intentionally. Use a fresh checkout; do not apply this patch twice. Review upstream packaging for your distribution. On SELinux systems, review `LIBEXECDIR` before installation. The upstream install script documents its environment overrides.
+The pinned checkout is detached intentionally. Review upstream packaging for your distribution. On SELinux systems, review `LIBEXECDIR` before installation. The upstream install script documents its environment overrides.
 
 Run `owly doctor`. Ensure the firewall permits the upstream receiver requirements (TCP 8771 on awdl0). Do not broadly disable your firewall.
 
@@ -88,4 +84,4 @@ Return to the frontend checkout and run `./scripts/install.sh --check` and `./sc
 
 ## Upstream contribution
 
-The JSON interface is a candidate for a separate upstream PR. The supplied patch includes JSON output, explicit flushing, stdin decisions tied to request IDs, and decision-parser tests. No upstream acceptance or release support is implied.
+The JSON interface was merged upstream on 2026-12-08 in [#128](https://github.com/t4t5/owly/pull/128); upstream documents it in `docs/cli-json.md`. This frontend remains an independent project.

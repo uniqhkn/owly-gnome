@@ -13,7 +13,7 @@ install Owly Quick Settings for the current user and try to enable it.
 
 Run from a terminal in your GNOME desktop session, without sudo.
 Turn off sharing before installing. Log out and back in after an update.
-The Owly backend must already include the supplied JSON interface patch.
+The Owly backend must include the JSON interface (newer than release 0.5.0).
 HELP
 }
 check_only=false
@@ -50,7 +50,7 @@ command -v owly >/dev/null || fail 'Owly is missing. Run ./scripts/setup.sh or s
 for subcommand in browse receive 'radio up'; do
     read -r -a args <<< "$subcommand"
     help_output=$(owly "${args[@]}" --help) || fail "Cannot inspect owly $subcommand."
-    [[ $help_output == *--json* ]] || fail "owly $subcommand lacks --json. Apply the supplied Owly patch and install the backend; see docs/BACKEND.md."
+    [[ $help_output == *--json* ]] || fail "owly $subcommand lacks --json. Owly 0.5.0 and older do not have it; run ./scripts/setup.sh or see docs/BACKEND.md."
 done
 printf 'Owly JSON interface and GTK 4 are available.\n'
 printf 'Daemon/radio/hardware operation must be verified with owly doctor.\n'

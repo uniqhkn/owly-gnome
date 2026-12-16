@@ -3,7 +3,7 @@
 An unofficial GNOME frontend for Owly. Project source and installation guide:
 https://github.com/uniqhkn/owly-gnome
 
-Requires GJS, GTK 4, and an Owly CLI with the JSON interface patch supplied by that project. A stock CLI without `browse --json`, `receive --json` and `radio up --json` is insufficient.
+Requires GJS, GTK 4, and an Owly CLI with the JSON interface, merged upstream after release 0.5.0. A CLI without `browse --json`, `receive --json` and `radio up --json` is insufficient.
 
 Turn sharing off before updating this ZIP. Install as your desktop user, then log out and back in. Enable with:
 

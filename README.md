@@ -29,9 +29,9 @@ Clone this repository or extract a source release. On a new machine, install the
 ./scripts/setup.sh
 ```
 
-Setup checks the desktop, fetches the pinned Owly source, applies the JSON patch, runs CLI tests, builds Owly, installs it with sudo, restarts its service and installs the extension. Run setup as your normal desktop user, not through sudo; only its backend installation step requests elevated access. This replaces Owly's system CLI/service files. Stop any existing sharing session first.
+Setup checks the desktop, fetches the pinned Owly source, runs CLI tests, builds Owly, installs it with sudo, restarts its service and installs the extension. Run setup as your normal desktop user, not through sudo; only its backend installation step requests elevated access. This replaces Owly's system CLI/service files. Stop any existing sharing session first.
 
-If the patched backend is already installed and only the extension needs updating:
+If a backend with the JSON interface is already installed and only the extension needs updating:
 
 ```sh
 ./scripts/install.sh --check
@@ -97,6 +97,6 @@ See [changes](CHANGELOG.md), [CLI interface](docs/CLI.md), [contribution notes](
 
 ## Attribution and status
 
-Owly and the backend code in the supplied patch originate from [T4T5's Owly project](https://github.com/t4t5/owly). This frontend is an independent integration and is not an official Owly release. The backend patch has not been submitted or accepted upstream. This repository is not an approved extensions.gnome.org listing.
+Owly originates from [T4T5's Owly project](https://github.com/t4t5/owly). This frontend is an independent integration and is not an official Owly release. The JSON interface this frontend needs was merged upstream in [#128](https://github.com/t4t5/owly/pull/128). This repository is not an approved extensions.gnome.org listing.
 
 The existing [MIT license](LICENSE) and upstream copyright notice are preserved, including in the extension ZIP. Further GNOME Extensions review work is deferred; a packaged release is not a claim of review compliance.
