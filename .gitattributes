@@ -1,2 +1,1 @@
 # Unified diff context lines intentionally begin with a space.
-patches/*.patch -whitespace
