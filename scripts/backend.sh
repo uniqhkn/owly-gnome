@@ -5,13 +5,14 @@ usage() {
     cat <<'HELP'
 Usage: ./scripts/backend.sh [--check] [--install-system] [--work-dir DIR | --source DIR]
 
-Default: fetch, patch, test and build the pinned Owly backend without sudo.
+Default: fetch, test and build the pinned Owly backend without sudo.
 --check           Check build prerequisites only; no source/settings changes.
 --install-system  Install the build using sudo and restart owlyd afterward.
 --work-dir DIR    Directory for a fresh clone (default: a versioned cache folder).
 --source DIR      Use an existing checkout of the pinned commit (offline-friendly).
 
-Existing source must be clean or contain exactly the supplied patch.
+Existing source must be clean. No patch is needed: the pinned upstream
+commit includes the JSON interface (t4t5/owly#128).
 No system packages or firewall rules are installed automatically.
 HELP
 }
@@ -34,10 +35,9 @@ while (( $# )); do
 done
 [[ $EUID -ne 0 ]] || fail 'Run as your desktop user; only system installation uses sudo.'
 [[ -z $source_dir || -z $work_dir ]] || fail 'Choose --source or --work-dir, not both.'
-root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-base=21171d8f9a08bfa2c625a1fa338e877a67913e54
-patch=$root/patches/0001-cli-json-interface.patch
-for tool in git cargo rustc cmp cc; do command -v "$tool" >/dev/null || fail "Missing build command: $tool"; done
+# Upstream merge of the JSON interface (t4t5/owly#128); release 0.5.0 predates it.
+base=b611c3024924cf9fa20a048dfeaaafd3ce1e39c2
+for tool in git cargo rustc cc; do command -v "$tool" >/dev/null || fail "Missing build command: $tool"; done
 rust_version=$(rustc --version)
 if [[ $rust_version =~ rustc\ ([0-9]+)\.([0-9]+) ]]; then
     (( BASH_REMATCH[1] > 1 || (BASH_REMATCH[1] == 1 && BASH_REMATCH[2] >= 88) )) || fail 'Rust 1.88 or newer is required.'
@@ -62,13 +62,8 @@ source_dir=$(cd -- "$source_dir" && pwd)
 [[ $(git -C "$source_dir" rev-parse --show-toplevel) == "$source_dir" ]] || fail 'Source must be the root of its own Git checkout.'
 [[ $(git -C "$source_dir" rev-parse HEAD) == "$base" ]] || fail "Source must be pinned to $base; it was not changed."
 [[ -z $(git -C "$source_dir" ls-files --others --exclude-standard) ]] || fail 'Source has untracked files; use a fresh checkout.'
-if [[ -z $(git -C "$source_dir" status --porcelain --untracked-files=no) ]]; then
-    git -C "$source_dir" apply --check "$patch"
-    git -C "$source_dir" apply "$patch"
-elif ! cmp -s <(git -C "$source_dir" diff --binary HEAD) "$patch"; then
-    fail 'Source contains changes other than the exact supplied patch; it was not changed.'
-fi
-printf 'Testing and building patched Owly in %s\n' "$source_dir"
+[[ -z $(git -C "$source_dir" status --porcelain --untracked-files=no) ]] || fail 'Source has local changes; it was not changed.'
+printf 'Testing and building Owly in %s\n' "$source_dir"
 # Use a fixed build directory so the upstream installer finds these binaries.
 (cd -- "$source_dir" && CARGO_TARGET_DIR="$source_dir/target" cargo test --locked -p owly-cli)
 (cd -- "$source_dir" && CARGO_TARGET_DIR="$source_dir/target" cargo build --release --locked -p owlyd -p owly-cli)

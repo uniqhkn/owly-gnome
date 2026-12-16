@@ -6,7 +6,7 @@ if [[ ${1:-} == --help || ${1:-} == -h ]]; then
     cat <<'HELP'
 Usage: ./scripts/setup.sh [--check] [--work-dir DIR | --source DIR]
 
-Check the desktop, build/test/install patched Owly, then install the extension.
+Check the desktop, build/test/install Owly, then install the extension.
 Backend installation uses sudo and restarts owlyd. Turn sharing off first.
 --check performs prerequisite checks only. No packages or firewall rules are changed.
 HELP

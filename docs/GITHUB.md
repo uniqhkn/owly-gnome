@@ -39,11 +39,11 @@ After reviewing the repository and passing checks:
 gh release create v0.1.0 --draft --title "Owly GNOME 0.1.0" --notes-file docs/RELEASE-0.1.0.md dist/owly-quick-settings@owly.local.shell-extension.zip dist/owly-gnome-0.1.0-source.tar.gz
 ```
 
-Review the draft before publishing. Add a real screenshot of the working Owly Quick Settings submenu if available; do not use a mockup as evidence of compatibility. The extension ZIP requires the separately patched Owly backend.
+Review the draft before publishing. Add a real screenshot of the working Owly Quick Settings submenu if available; do not use a mockup as evidence of compatibility. The extension ZIP requires an Owly backend with the JSON interface (newer than release 0.5.0).
 
 ## 4. Later upstream work
 
-Open a separate Owly contribution proposing the JSON CLI interface. Keep it independent of this repository's UI. Do not present the patch as accepted upstream. Plan GNOME Extensions submission as a separate review task.
+The JSON CLI interface was merged in t4t5/owly#128. Once a release includes it, the pinned build can be replaced by that release. Plan GNOME Extensions submission as a separate review task.
 
 ## Refresh an existing draft after merging setup improvements
 

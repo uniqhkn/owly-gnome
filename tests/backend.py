@@ -19,16 +19,12 @@ with tempfile.TemporaryDirectory(prefix="owly-backend-test-") as temp:
     git("add", ".")
     git("commit", "-qm", "Fixture")
     base = git("rev-parse", "HEAD").decode().strip()
-    (fixture / "file").write_text("after\n")
-    patch = git("diff", "--binary", "HEAD")
-    git("checkout", "--", "file")
     project = temp / "project"
     (project / "scripts").mkdir(parents=True)
-    (project / "patches").mkdir()
     runner = project / "scripts/backend.sh"
-    runner.write_text(script_source.replace("21171d8f9a08bfa2c625a1fa338e877a67913e54", base))
+    assert script_source.count("b611c3024924cf9fa20a048dfeaaafd3ce1e39c2") == 1
+    runner.write_text(script_source.replace("b611c3024924cf9fa20a048dfeaaafd3ce1e39c2", base))
     runner.chmod(0o755)
-    (project / "patches/0001-cli-json-interface.patch").write_bytes(patch)
     import shutil
     for name in ["install.sh", "setup.sh"]:
         shutil.copy(root / "scripts" / name, project / "scripts" / name)
@@ -73,9 +69,9 @@ exec "$TEST_REAL_GIT" "$@"
     run("--check", success=False, extra={"TEST_RUST_VERSION": "1.87.0"})
     run("--source", success=False)
     run("--source", str(fixture))
-    assert git("diff", "--binary", "HEAD") == patch
+    assert not git("diff", "HEAD")
     assert "sudo" not in log.read_text()
-    run("--source", str(fixture))  # Exact-patch reruns are accepted.
+    run("--source", str(fixture))  # Reruns are accepted.
     (fixture / "file").write_text("user change\n")
     previous_calls = log.read_text()
     run("--source", str(fixture), success=False)
@@ -100,9 +96,9 @@ exec "$TEST_REAL_GIT" "$@"
     assert "gnome-extensions enable owly-quick-settings@owly.local" in log.read_text()
     clone_dir = temp / "fresh checkout with spaces"
     run("--work-dir", str(clone_dir))
-    assert (clone_dir / "file").read_text() == "after\n"
+    assert (clone_dir / "file").read_text() == "before\n"
     run("--work-dir", str(clone_dir))
     invalid = temp / "not a checkout"
     invalid.mkdir()
     run("--source", str(invalid), success=False)
-print("Backend checks passed: preflight, Rust version, patching, reruns, dirty/untracked refusal and install ordering")
+print("Backend checks passed: preflight, Rust version, reruns, dirty/untracked refusal and install ordering")
