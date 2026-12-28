@@ -15,8 +15,8 @@ with tempfile.TemporaryDirectory(prefix="owly-installer-test-") as temp:
         "gnome-extensions": '''echo "$*" >> "$TEST_LOG"
 case "$1" in
     pack) for arg in "$@"; do case "$arg" in --out-dir=*) dest=${arg#--out-dir=} ;; esac; done
-          touch "$dest/owly-quick-settings@owly.local.shell-extension.zip" ;;
-    list) echo owly@owly.local ;;
+          touch "$dest/owly-quick-settings@uniqhkn.github.io.shell-extension.zip" ;;
+    list) printf '%s\n' owly@owly.local owly-quick-settings@owly.local other@example.org ;;
     install) test -f "$3" ;;
 esac''',
     }
@@ -35,6 +35,8 @@ esac''',
     subprocess.run([str(script)], env=env, check=True, capture_output=True)
     calls = log.read_text().splitlines()
     assert "disable owly@owly.local" in calls
+    assert "disable owly-quick-settings@owly.local" in calls, "the 0.1.0 UUID stays enabled"
+    assert "disable other@example.org" not in calls
     assert any(x.startswith("install --force ") for x in calls)
-    assert calls[-1] == "enable owly-quick-settings@owly.local"
+    assert calls[-1] == "enable owly-quick-settings@uniqhkn.github.io"
 print("Installer checks passed")

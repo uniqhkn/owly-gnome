@@ -8,7 +8,7 @@ Requires GJS, GTK 4, and an Owly CLI with the JSON interface, merged upstream af
 Turn sharing off before updating this ZIP. Install as your desktop user, then log out and back in. Enable with:
 
 ```sh
-gnome-extensions enable owly-quick-settings@owly.local
+gnome-extensions enable owly-quick-settings@uniqhkn.github.io
 ```
 
 The tile remains available when sharing is off. For hardware and network requirements, see https://github.com/t4t5/owly.
