@@ -20,7 +20,7 @@ The backend is unchanged: still upstream Owly commit `b611c30` ([t4t5/owly#128](
 
 - Automated tests cover hiding the tile while locked, refusing answers while locked and answering after unlock.
 - The lock-screen behavior follows GNOME Shell 51.2's source: the lock screen session has no notification banners, and its notification list shows no buttons.
-- TESTED_ON_DEVICE_PLACEHOLDER
+- GNOME 51.2 with an iPhone: with the screen locked, a request shows "Owly" on the lock screen; after unlocking within the time limit, the notification with Accept and Decline appears and Accept works; sharing is still on after unlocking.
 
 ## Assets
 
