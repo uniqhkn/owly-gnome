@@ -10,5 +10,9 @@
     "50",
     "51"
   ],
-  "version": 6
+  "session-modes": [
+    "user",
+    "unlock-dialog"
+  ],
+  "version": 7
 }

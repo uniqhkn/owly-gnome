@@ -72,6 +72,8 @@ Then log out and back in and enable the extension as above if necessary.
 4. Select a device, choose files, and accept on the receiving device.
 5. For incoming files, choose **Accept** or **Decline** in the notification, or in the Owly menu, within 15 seconds.
 
+Sharing stays on while the screen is locked. The lock screen shows that a request arrived but offers no buttons, and the tile is hidden there; unlock within the time limit to answer it.
+
 Files go to your XDG Downloads directory, falling back to `~/Downloads`. Links are shown and never opened automatically. Owly cards using exclusive radio mode may disconnect Wi-Fi while sharing is on. Turn sharing off to release the radio.
 
 Do not run another Owly receiver or radio lease at the same time. The installer disables the earlier `owly@owly.local` panel edition and the 0.1.0 `owly-quick-settings@owly.local` extension if enabled; it does not remove them.
@@ -101,7 +103,7 @@ The initial user reported successful transfers in both directions with iPhone an
 
 Packaging writes the extension ZIP and a versioned source archive into `dist/`. These files are ignored by Git. The release version is in `VERSION`; GNOME's integer metadata version is `5`.
 
-See [changes](CHANGELOG.md), [CLI interface](docs/CLI.md), [contribution notes](CONTRIBUTING.md) and [release notes](docs/RELEASE-0.3.0.md).
+See [changes](CHANGELOG.md), [CLI interface](docs/CLI.md), [contribution notes](CONTRIBUTING.md) and [release notes](docs/RELEASE-0.3.1.md).
 
 ## Attribution and status
 

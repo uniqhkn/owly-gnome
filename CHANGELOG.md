@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- Sharing no longer stops when the screen locks. GNOME used to turn the extension off on lock, which stopped the receiver and radio and left sharing off after unlocking.
+- While locked, the tile is hidden and requests cannot be answered. The lock screen shows that Owly has a request; Accept and Decline appear after unlocking.
+
 ## 0.3.0
 
 - Incoming requests show a notification with **Accept** and **Decline**. It uses critical urgency, so the buttons show without hovering and it also appears in Do Not Disturb; it closes when the request is answered, withdrawn or times out.
