@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo/owly.svg" width="128" height="128" alt="Owly GNOME logo"></p>
+
 # Owly GNOME
 
 An unofficial GNOME Quick Settings frontend for [Owly](https://github.com/t4t5/owly), maintained in [uniqhkn/owly-gnome](https://github.com/uniqhkn/owly-gnome).
