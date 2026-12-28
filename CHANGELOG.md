@@ -6,6 +6,7 @@
 - Explained in the installer that Owly 0.5.0 and older lack `--json`.
 - Changed the extension UUID to `owly-quick-settings@uniqhkn.github.io`. The installer disables the old `owly-quick-settings@owly.local` extension without removing it.
 - Read the release version from one `VERSION` file in packaging and draft updates.
+- Added a demo GIF to the README.
 
 ## 0.1.0
 
