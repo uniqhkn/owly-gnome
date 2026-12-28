@@ -29,7 +29,7 @@ if (( $# > 1 )); then usage >&2; exit 2; fi
 fail() { printf 'Error: %s\n' "$*" >&2; exit 1; }
 [[ $EUID -ne 0 ]] || fail 'Run this script as your desktop user, without sudo.'
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-uuid=owly-quick-settings@owly.local
+uuid=owly-quick-settings@uniqhkn.github.io
 for command_name in gnome-shell gnome-extensions gjs; do
     command -v "$command_name" >/dev/null || fail "Missing command: $command_name"
 done
@@ -62,10 +62,11 @@ install_tmp=$(mktemp -d "${TMPDIR:-/tmp}/owly-gnome-install.XXXXXX")
 trap 'rm -rf -- "$install_tmp"' EXIT
 gnome-extensions pack --force --extra-source=chooser.js --extra-source=README.md --extra-source=LICENSE \
     --out-dir="$install_tmp" "$script_dir/extension"
-# Preserve the other edition on disk, but avoid simultaneous radio users.
+# Keep earlier editions on disk, but avoid simultaneous radio users:
+# the panel edition and the 0.1.0 Quick Settings UUID.
 enabled_extensions=$(gnome-extensions list --enabled)
 while IFS= read -r enabled_uuid; do
-    if [[ $enabled_uuid == owly@owly.local ]]; then
+    if [[ $enabled_uuid == owly@owly.local || $enabled_uuid == owly-quick-settings@owly.local ]]; then
         gnome-extensions disable "$enabled_uuid"
     fi
 done <<< "$enabled_extensions"

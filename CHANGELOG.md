@@ -1,8 +1,14 @@
 # Changelog
 
-## 0.1.0 (draft)
+## 0.2.0
 
 - Pinned the backend to the upstream merge of the JSON interface (t4t5/owly#128) and removed the local patch.
+- Explained in the installer that Owly 0.5.0 and older lack `--json`.
+- Changed the extension UUID to `owly-quick-settings@uniqhkn.github.io`. The installer disables the old `owly-quick-settings@owly.local` extension without removing it.
+- Read the release version from one `VERSION` file in packaging and draft updates.
+
+## 0.1.0
+
 - Added a new-machine `setup.sh` entry point for desktop checks, pinned backend setup and frontend installation.
 - Added a backend builder with explicit system installation, Rust/C compiler checks, local-source support and reruns.
 - Reject incompatible or modified source checkouts without resetting user work.

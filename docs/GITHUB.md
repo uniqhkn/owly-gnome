@@ -31,12 +31,13 @@ gh repo view --web
 
 ## 3. Create a draft release
 
-After reviewing the repository and passing checks:
+The release version is in `VERSION`. After reviewing the repository and passing checks:
 
 ```sh
 ./scripts/check.sh
 ./scripts/pack.sh
-gh release create v0.1.0 --draft --title "Owly GNOME 0.1.0" --notes-file docs/RELEASE-0.1.0.md dist/owly-quick-settings@owly.local.shell-extension.zip dist/owly-gnome-0.1.0-source.tar.gz
+version=$(<VERSION)
+gh release create "v$version" --draft --title "Owly GNOME $version" --notes-file "docs/RELEASE-$version.md" dist/*.shell-extension.zip "dist/owly-gnome-$version-source.tar.gz"
 ```
 
 Review the draft before publishing. Add a real screenshot of the working Owly Quick Settings submenu if available; do not use a mockup as evidence of compatibility. The extension ZIP requires an Owly backend with the JSON interface (newer than release 0.5.0).

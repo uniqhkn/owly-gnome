@@ -4,7 +4,9 @@ set -euo pipefail
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$root"
 repo=uniqhkn/owly-gnome
-tag=v0.1.0
+version=$(<VERSION)
+tag=v$version
+uuid=owly-quick-settings@uniqhkn.github.io
 command -v gh >/dev/null || { printf 'GitHub CLI (gh) is required.\n' >&2; exit 1; }
 [[ -z $(git status --porcelain) ]] || { printf 'Commit or stash local changes before packaging a release.\n' >&2; exit 1; }
 gh auth status >/dev/null
@@ -16,8 +18,8 @@ gh auth status >/dev/null
 }
 ./scripts/check.sh
 ./scripts/pack.sh
-gh release edit "$tag" --repo "$repo" --target main --notes-file docs/RELEASE-0.1.0.md
+gh release edit "$tag" --repo "$repo" --target main --notes-file "docs/RELEASE-$version.md"
 gh release upload "$tag" --repo "$repo" --clobber \
-    dist/owly-quick-settings@owly.local.shell-extension.zip \
-    dist/owly-gnome-0.1.0-source.tar.gz
+    "dist/$uuid.shell-extension.zip" \
+    "dist/owly-gnome-$version-source.tar.gz"
 printf 'Draft updated. It has not been published.\n'

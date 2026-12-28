@@ -4,6 +4,8 @@ An unofficial GNOME Quick Settings frontend for [Owly](https://github.com/t4t5/o
 
 Send files to an iPhone or iPad, discover nearby AirDrop receivers, and approve incoming transfers from the system menu. Owly provides the radio and AirDrop implementation; this project provides the GNOME interface.
 
+The Owly JSON interface this frontend uses was merged upstream in [t4t5/owly#128](https://github.com/t4t5/owly/pull/128) but is not in an Owly release yet. Until one includes it, setup builds Owly from the merge commit.
+
 ## Features
 
 - An Owly tile in Quick Settings, available even when sharing is off.
@@ -15,10 +17,10 @@ Send files to an iPhone or iPad, discover nearby AirDrop receivers, and approve 
 
 ## Requirements
 
-- GNOME Shell 45–51 are API targets. User testing has been on GNOME 51.1; other versions are not verified.
+- GNOME Shell 45–51 are API targets. User testing has been on GNOME 51.1 and 51.2; other versions are not verified.
 - GJS, GTK 4, and `gnome-extensions`.
 - Supported Owly hardware, daemon, polkit and network configuration.
-- **An Owly CLI containing this project's JSON interface additions.** Do not assume an unmodified upstream release supports them. See [backend setup](docs/BACKEND.md).
+- **An Owly CLI with the JSON interface.** Owly 0.5.0 and older do not have it. See [backend setup](docs/BACKEND.md).
 
 ## Install
 
@@ -43,15 +45,17 @@ Neither path installs distribution packages or changes firewall rules. You need 
 Log out and back in. If GNOME did not recognize the extension during installation:
 
 ```sh
-gnome-extensions enable owly-quick-settings@owly.local
+gnome-extensions enable owly-quick-settings@uniqhkn.github.io
 ```
 
-GNOME remembers the enabled extension across logins. Sharing itself starts off when the extension loads. The UUID is retained from the working development version so existing installations update in place.
+GNOME remembers the enabled extension across logins. Sharing itself starts off when the extension loads.
+
+**Upgrading from 0.1.0:** the UUID changed from `owly-quick-settings@owly.local` to `owly-quick-settings@uniqhkn.github.io`, so 0.2.0 installs as a new extension instead of updating in place. The installer disables the old one; after logging back in, remove it with `gnome-extensions uninstall owly-quick-settings@owly.local`.
 
 To install a release ZIP after setting up the backend:
 
 ```sh
-gnome-extensions install --force owly-quick-settings@owly.local.shell-extension.zip
+gnome-extensions install --force owly-quick-settings@uniqhkn.github.io.shell-extension.zip
 ```
 
 Then log out and back in and enable the extension as above if necessary.
@@ -66,7 +70,7 @@ Then log out and back in and enable the extension as above if necessary.
 
 Files go to your XDG Downloads directory, falling back to `~/Downloads`. Links are shown and never opened automatically. Owly cards using exclusive radio mode may disconnect Wi-Fi while sharing is on. Turn sharing off to release the radio.
 
-Do not run another Owly receiver or radio lease at the same time. The installer disables the earlier `owly@owly.local` panel edition if enabled; it does not remove it.
+Do not run another Owly receiver or radio lease at the same time. The installer disables the earlier `owly@owly.local` panel edition and the 0.1.0 `owly-quick-settings@owly.local` extension if enabled; it does not remove them.
 
 ## Uninstall
 
@@ -91,12 +95,12 @@ The initial user reported successful transfers in both directions with iPhone an
 ./scripts/pack.sh
 ```
 
-Packaging writes the extension ZIP and a versioned source archive into `dist/`. These files are ignored by Git. The frontend release version is `0.1.0`; GNOME's integer metadata version remains `4` from the working development iteration.
+Packaging writes the extension ZIP and a versioned source archive into `dist/`. These files are ignored by Git. The release version is in `VERSION`; GNOME's integer metadata version is `5`.
 
-See [changes](CHANGELOG.md), [CLI interface](docs/CLI.md), [contribution notes](CONTRIBUTING.md) and [release notes](docs/RELEASE-0.1.0.md).
+See [changes](CHANGELOG.md), [CLI interface](docs/CLI.md), [contribution notes](CONTRIBUTING.md) and [release notes](docs/RELEASE-0.2.0.md).
 
 ## Attribution and status
 
-Owly originates from [T4T5's Owly project](https://github.com/t4t5/owly). This frontend is an independent integration and is not an official Owly release. The JSON interface this frontend needs was merged upstream in [#128](https://github.com/t4t5/owly/pull/128). This repository is not an approved extensions.gnome.org listing.
+Owly originates from [T4T5's Owly project](https://github.com/t4t5/owly). This frontend is an independent integration and is not an official Owly release. This repository is not an approved extensions.gnome.org listing.
 
 The existing [MIT license](LICENSE) and upstream copyright notice are preserved, including in the extension ZIP. Further GNOME Extensions review work is deferred; a packaged release is not a claim of review compliance.
