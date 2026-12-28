@@ -1,3 +1,4 @@
+#!@GJS@ -m
 // GTK runs out of process: GTK must never be imported into GNOME Shell.
 import Gtk from 'gi://Gtk?version=4.0';
 import Gio from 'gi://Gio';

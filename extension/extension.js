@@ -54,7 +54,10 @@ export default class Owly extends Extension {
         this._incoming.addMenuItem(this._emptyIncoming);
         this._emptyDevices();
         const downloads = menu.addAction('Open Downloads', () => {
-            Gio.AppInfo.launch_default_for_uri(Gio.File.new_for_path(this._downloads()).get_uri(), null);
+            const uri = Gio.File.new_for_path(this._downloads()).get_uri();
+            Gio.AppInfo.launch_default_for_uri_async(uri, null, null, (_source, result) => {
+                try { Gio.AppInfo.launch_default_for_uri_finish(result); } catch (error) { this._say(error.message); }
+            });
         });
         downloads.add_style_class_name('owly-action');
         this._status.add_style_class_name('owly-status');
@@ -344,8 +347,12 @@ export default class Owly extends Extension {
             'Turn on sharing, then refresh nearby devices.', {reactive: false}));
     }
 
-    // Called on logout or when the extension is turned off, not on screen lock
-    // (see _lockChanged): only then do sharing and the radio lease stop.
+    // unlock-dialog: an AirDrop sender only sees this computer while
+    // `owly receive` runs. Without it, locking the screen would stop the
+    // receiver and release the radio, so requests sent to a locked computer
+    // never arrive and sharing stays off after unlocking. While locked the
+    // tile is hidden and nothing can be answered (see _lockChanged).
+    // disable() always stops everything, whatever the session mode.
     disable() {
         Main.sessionMode.disconnect(this._sessionId);
         this._alive = false;

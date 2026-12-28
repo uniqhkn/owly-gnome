@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Prepared the extension for extensions.gnome.org review: removed the deprecated integer `version` from `metadata.json` (the site assigns it), added `url`, and described the Owly backend requirement in the description.
+- Explained in `disable()` why the extension runs on the lock screen.
+- **Open Downloads** starts the file manager asynchronously.
+- Marked `chooser.js` as a standalone GJS script.
+
 ## 0.3.1
 
 - Sharing no longer stops when the screen locks. GNOME used to turn the extension off on lock, which stopped the receiver and radio and left sharing off after unlocking.

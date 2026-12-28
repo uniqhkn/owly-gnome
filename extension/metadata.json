@@ -1,7 +1,7 @@
 {
   "uuid": "owly-quick-settings@uniqhkn.github.io",
   "name": "Owly Quick Settings",
-  "description": "AirDrop sharing tile with nearby devices and incoming requests in Quick Settings",
+  "description": "AirDrop sharing with iPhones and iPads from Quick Settings: send files to nearby devices and accept or decline incoming requests.\n\nRequires the Owly backend (https://github.com/t4t5/owly) with its JSON interface and a supported Wi-Fi card. The backend is not included; see the project page for setup.",
   "shell-version": [
     "46",
     "47",
@@ -14,5 +14,5 @@
     "user",
     "unlock-dialog"
   ],
-  "version": 7
+  "url": "https://github.com/uniqhkn/owly-gnome"
 }
