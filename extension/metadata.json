@@ -1,5 +1,5 @@
 {
-  "uuid": "owly-quick-settings@owly.local",
+  "uuid": "owly-quick-settings@uniqhkn.github.io",
   "name": "Owly Quick Settings",
   "description": "AirDrop sharing tile with nearby devices and incoming requests in Quick Settings",
   "shell-version": [
@@ -11,5 +11,5 @@
     "50",
     "51"
   ],
-  "version": 4
+  "version": 5
 }

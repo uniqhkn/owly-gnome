@@ -42,7 +42,7 @@ with tempfile.TemporaryDirectory(prefix="owly-backend-test-") as temp:
         "gnome-extensions": '''echo "gnome-extensions $*" >> "$TEST_LOG"
 case "$1" in
     pack) for arg in "$@"; do case "$arg" in --out-dir=*) dest=${arg#--out-dir=} ;; esac; done
-          touch "$dest/owly-quick-settings@owly.local.shell-extension.zip" ;;
+          touch "$dest/owly-quick-settings@uniqhkn.github.io.shell-extension.zip" ;;
     install) test -f "$3" ;;
 esac''',
     }.items():
@@ -93,7 +93,7 @@ exec "$TEST_REAL_GIT" "$@"
     assert log.read_text() == before
     subprocess.run([str(setup), "--source", str(fixture)], env=env, check=True, capture_output=True)
     assert "gnome-extensions install --force" in log.read_text()
-    assert "gnome-extensions enable owly-quick-settings@owly.local" in log.read_text()
+    assert "gnome-extensions enable owly-quick-settings@uniqhkn.github.io" in log.read_text()
     clone_dir = temp / "fresh checkout with spaces"
     run("--work-dir", str(clone_dir))
     assert (clone_dir / "file").read_text() == "before\n"
