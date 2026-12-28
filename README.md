@@ -101,7 +101,7 @@ The initial user reported successful transfers in both directions with iPhone an
 
 Packaging writes the extension ZIP and a versioned source archive into `dist/`. These files are ignored by Git. The release version is in `VERSION`; GNOME's integer metadata version is `5`.
 
-See [changes](CHANGELOG.md), [CLI interface](docs/CLI.md), [contribution notes](CONTRIBUTING.md) and [release notes](docs/RELEASE-0.2.0.md).
+See [changes](CHANGELOG.md), [CLI interface](docs/CLI.md), [contribution notes](CONTRIBUTING.md) and [release notes](docs/RELEASE-0.3.0.md).
 
 ## Attribution and status
 
