@@ -27,17 +27,19 @@ export default class Owly extends Extension {
         this._alive = true;
         this._processes = new Set();
         this._requests = new Map();
+        // A file named *-symbolic.svg is recoloured to match the Shell theme.
+        this._icon = Gio.icon_new_for_string(`${this.path}/icons/owly-symbolic.svg`);
         this._indicator = new QuickSettings.SystemIndicator();
         this._button = new QuickSettings.QuickMenuToggle({
             title: 'Owly', subtitle: 'Off',
-            iconName: 'folder-send-symbolic', toggleMode: true,
+            gicon: this._icon, toggleMode: true,
         });
         // Keep the tile available even while sharing is off.
         this._button.visible = true;
         this._indicator.quickSettingsItems.push(this._button);
         this._button.connect('clicked', () => this._button.checked ? this._start() : this._stop());
         const menu = this._button.menu;
-        menu.setHeader('folder-send-symbolic', 'Owly', 'Share files with AirDrop');
+        menu.setHeader(this._icon, 'Owly', 'Share files with AirDrop');
         menu.actor.add_style_class_name('owly-menu');
         this._status = new PopupMenu.PopupMenuItem('Owly is off', {reactive: false});
         menu.addMenuItem(this._status);
@@ -210,7 +212,7 @@ export default class Owly extends Extension {
     _notify(title, body, urgency = MessageTray.Urgency.NORMAL, actions = []) {
         try {
             if (!this._source) {
-                this._source = new MessageTray.Source({title: 'Owly', iconName: 'folder-send-symbolic'});
+                this._source = new MessageTray.Source({title: 'Owly', icon: this._icon});
                 this._source.connect('destroy', () => { this._source = null; });
                 Main.messageTray.add(this._source);
             }
@@ -369,5 +371,6 @@ export default class Owly extends Extension {
         this._indicator.destroy();
         this._indicator = null;
         this._button = null;
+        this._icon = null;
     }
 }

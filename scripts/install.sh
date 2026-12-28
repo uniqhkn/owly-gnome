@@ -60,7 +60,7 @@ if $check_only; then exit 0; fi
 # Pack before touching the running extension or its enabled state.
 install_tmp=$(mktemp -d "${TMPDIR:-/tmp}/owly-gnome-install.XXXXXX")
 trap 'rm -rf -- "$install_tmp"' EXIT
-gnome-extensions pack --force --extra-source=chooser.js --extra-source=README.md --extra-source=LICENSE \
+gnome-extensions pack --force --extra-source=chooser.js --extra-source=icons --extra-source=README.md --extra-source=LICENSE \
     --out-dir="$install_tmp" "$script_dir/extension"
 # Keep earlier editions on disk, but avoid simultaneous radio users:
 # the panel edition and the 0.1.0 Quick Settings UUID.
