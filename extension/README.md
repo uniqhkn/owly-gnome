@@ -13,4 +13,4 @@ gnome-extensions enable owly-quick-settings@uniqhkn.github.io
 
 The tile remains available when sharing is off. For hardware and network requirements, see https://github.com/t4t5/owly.
 
-Licensed under MIT; see LICENSE. This is not an official Owly release or an approved GNOME Extensions listing.
+Licensed under MIT; see LICENSE. This is an unofficial frontend, not an official Owly release.
