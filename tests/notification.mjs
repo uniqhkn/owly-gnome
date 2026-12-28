@@ -53,7 +53,7 @@ const context = vm.createContext({
     console, TextEncoder, Extension: class {}, GObject: {registerClass: c => c},
     MessageTray: {Source, Notification, Urgency, NotificationDestroyedReason: Reason},
     PopupMenu: {PopupMenuItem: class {}, PopupMenuSection: Section},
-    Main: {messageTray: {add(s) { s.inTray = true; }}},
+    Main: {messageTray: {add(s) { s.inTray = true; }}, sessionMode: {isLocked: false}},
     GLib: {PRIORITY_DEFAULT: 0, Bytes: class { constructor(data) { this.data = data; } }},
 });
 vm.runInContext(source, context);
@@ -128,4 +128,24 @@ assert.equal(said.at(-1), 'Could not answer: Broken pipe');
 sources[0].destroy();
 request(8);
 assert.equal(sources.length, 2);
+
+// Locked screen: the tile hides and its menu closes; answers wait for unlock.
+let menuClosed = 0;
+app._button = {visible: true, menu: {close: () => menuClosed++}};
+context.Main.sessionMode.isLocked = true;
+app._lockChanged();
+assert.equal(app._button.visible, false);
+assert.equal(menuClosed, 1);
+request(9);
+const locked = notifications.at(-1);
+const written = writes.length;
+locked.actions[0].activate();
+app._requests.get(9).section.actions.Accept();
+assert.equal(writes.length, written);
+assert.ok(app._requests.has(9), 'request kept for after unlock');
+context.Main.sessionMode.isLocked = false;
+app._lockChanged();
+assert.equal(app._button.visible, true);
+app._requests.get(9).section.actions.Accept();
+assert.equal(writes.at(-1), '{"id":9,"accept":true}\n');
 console.log('Notification actions and ordered answer checks passed');

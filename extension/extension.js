@@ -60,6 +60,18 @@ export default class Owly extends Extension {
         this._status.add_style_class_name('owly-status');
         Main.panel.statusArea.quickSettings.addExternalIndicator(this._indicator);
         this._refresh.setSensitive(false);
+        this._sessionId = Main.sessionMode.connect('updated', () => this._lockChanged());
+        this._lockChanged();
+    }
+
+    // Shell keeps the extension enabled while locked (session-modes in
+    // metadata.json) so the receiver stays up. The tile is hidden there and
+    // answers wait for unlock: the lock screen shows no notification buttons,
+    // and the queued banner with Accept/Decline appears after unlocking.
+    _lockChanged() {
+        const locked = Main.sessionMode.isLocked;
+        if (locked) this._button.menu.close();
+        this._button.visible = !locked;
     }
 
     _downloads() {
@@ -216,7 +228,7 @@ export default class Owly extends Extension {
     }
 
     _answer(id, accept, fromNotification = false) {
-        if (!this._receiver || !this._requests.has(id)) return;
+        if (Main.sessionMode.isLocked || !this._receiver || !this._requests.has(id)) return;
         this._removeRequest(id, fromNotification);
         this._say(accept ? 'Receiving files…' : 'Request declined');
         this._write(this._receiver, `${JSON.stringify({id, accept})}\n`);
@@ -323,7 +335,6 @@ export default class Owly extends Extension {
         this._devices.removeAll();
         this._refresh.setSensitive(false);
         this._button.checked = false;
-        this._button.visible = true;
         this._emptyDevices();
         this._say('Owly is off');
     }
@@ -333,7 +344,10 @@ export default class Owly extends Extension {
             'Turn on sharing, then refresh nearby devices.', {reactive: false}));
     }
 
+    // Called on logout or when the extension is turned off, not on screen lock
+    // (see _lockChanged): only then do sharing and the radio lease stop.
     disable() {
+        Main.sessionMode.disconnect(this._sessionId);
         this._alive = false;
         this._stop();
         this._source?.destroy();
