@@ -6,6 +6,8 @@ Send files to an iPhone or iPad, discover nearby AirDrop receivers, and approve 
 
 The Owly JSON interface this frontend uses was merged upstream in [t4t5/owly#128](https://github.com/t4t5/owly/pull/128) but is not in an Owly release yet. Until one includes it, setup builds Owly from the merge commit.
 
+<p align="center"><img src="docs/demo.gif" width="382" alt="Owly in GNOME Quick Settings: turning sharing on, finding an iPhone, and accepting an incoming photo"></p>
+
 ## Features
 
 - An Owly tile in Quick Settings, available even when sharing is off.
