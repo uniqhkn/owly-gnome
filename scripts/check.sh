@@ -13,7 +13,10 @@ python3 - <<'CHECK'
 import json
 from pathlib import Path
 metadata = json.loads(Path('extension/metadata.json').read_text())
-assert metadata['uuid'] == 'owly-quick-settings@owly.local'
-assert metadata['version'] == 4
+assert metadata['uuid'] == 'owly-quick-settings@uniqhkn.github.io'
+assert metadata['version'] == 5
+version = Path('VERSION').read_text().strip()
+assert Path(f'docs/RELEASE-{version}.md').is_file(), f'docs/RELEASE-{version}.md is missing'
+assert f'\n## {version}\n' in Path('CHANGELOG.md').read_text(), f'CHANGELOG.md has no {version} section'
 print('Metadata checks passed')
 CHECK

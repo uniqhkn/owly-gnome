@@ -11,6 +11,8 @@ with tempfile.TemporaryDirectory(prefix="owly-draft-test-") as temp:
     (project / "scripts").mkdir()
     (project / "bin").mkdir()
     shutil.copy(root / "scripts/update-draft.sh", project / "scripts/update-draft.sh")
+    shutil.copy(root / "VERSION", project / "VERSION")
+    version = (root / "VERSION").read_text().strip()
     log = project / "calls"
     commands = {
         "git": '''case "$1" in
@@ -42,6 +44,7 @@ esac''',
         assert not run(case, False), "Invalid state reached release writes"
     calls = run({}, True)
     assert calls.startswith("check.sh\npack.sh\nrelease edit")
-    assert "release upload v0.1.0" in calls
+    assert f"release upload v{version} " in calls
+    assert f"docs/RELEASE-{version}.md" in calls and f"owly-gnome-{version}-source.tar.gz" in calls
     assert "publish" not in calls and "--draft=false" not in calls
 print("Draft update guards passed")
