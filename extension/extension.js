@@ -139,7 +139,7 @@ export default class Owly extends Extension {
     _start() {
         this._say('Starting radio…');
         try {
-            this._radio = this._spawn(['owly', 'radio', 'up', '--json'], line => this._json(line, event => {
+            this._spawn(['owly', 'radio', 'up', '--json'], line => this._json(line, event => {
                 if (event.event !== 'ready') return;
                 try {
                 const dir = this._downloads();
@@ -179,7 +179,7 @@ export default class Owly extends Extension {
         } else if (event.event === 'received') {
             this._removeRequest(event.id);
             this._say(`${event.paths.length} file(s) saved to Downloads`);
-            Main.notify('Owly', 'Files received and saved to Downloads.');
+            this._notify('Owly · Files received', 'Saved to Downloads.');
         } else if (event.event === 'failed') {
             this._removeRequest(event.id);
             this._say(`Transfer failed: ${event.reason}`);
@@ -192,25 +192,30 @@ export default class Owly extends Extension {
     // CRITICAL: the banner opens expanded with its buttons, has no timeout and
     // also shows in Do Not Disturb, so we must close it when the request ends.
     _notifyRequest(event) {
+        // Shell destroys a non-resident notification after its action runs.
+        const notification = this._notify('Owly · Incoming files',
+            `${event.sender} wants to send ${event.items.join(', ')}`.slice(0, 220),
+            MessageTray.Urgency.CRITICAL, [
+                ['Accept', () => this._answer(event.id, true, true)],
+                ['Decline', () => this._answer(event.id, false, true)],
+            ]);
+        notification?.connect('destroy', () => {
+            const request = this._requests.get(event.id);
+            if (request?.notification === notification) request.notification = null;
+        });
+        return notification;
+    }
+
+    // All Owly notifications share one source, so they group together.
+    _notify(title, body, urgency = MessageTray.Urgency.NORMAL, actions = []) {
         try {
             if (!this._source) {
                 this._source = new MessageTray.Source({title: 'Owly', iconName: 'folder-send-symbolic'});
                 this._source.connect('destroy', () => { this._source = null; });
                 Main.messageTray.add(this._source);
             }
-            const notification = new MessageTray.Notification({
-                source: this._source,
-                title: 'Owly · Incoming files',
-                body: `${event.sender} wants to send ${event.items.join(', ')}`.slice(0, 220),
-                urgency: MessageTray.Urgency.CRITICAL,
-            });
-            // Shell destroys a non-resident notification after its action runs.
-            notification.addAction('Accept', () => this._answer(event.id, true, true));
-            notification.addAction('Decline', () => this._answer(event.id, false, true));
-            notification.connect('destroy', () => {
-                const request = this._requests.get(event.id);
-                if (request?.notification === notification) request.notification = null;
-            });
+            const notification = new MessageTray.Notification({source: this._source, title, body, urgency});
+            for (const [label, callback] of actions) notification.addAction(label, callback);
             this._source.addNotification(notification);
             return notification;
         } catch (error) {
@@ -272,9 +277,11 @@ export default class Owly extends Extension {
         const empty = new PopupMenu.PopupMenuItem('Searching for nearby Apple devices…', {reactive: false});
         this._devices.addMenuItem(empty);
         let count = 0;
+        const seen = new Set();
         try {
             this._spawn(['owly', 'browse', '--json', '--seconds', '15'], line => this._json(line, device => {
-                if (device.event !== 'receiver') return;
+                if (device.event !== 'receiver' || seen.has(device.id)) return;
+                seen.add(device.id);
                 if (count === 0) empty.destroy();
                 count++;
                 const item = this._devices.addAction(device.name, () => this._send(device));
@@ -289,7 +296,7 @@ export default class Owly extends Extension {
             });
         } catch (error) {
             this._browsing = false;
-            this._refresh.setSensitive(true);
+            this._refresh.setSensitive(this._ready);
             this._say(error.message);
         }
     }
@@ -314,7 +321,7 @@ export default class Owly extends Extension {
                         if (!sent) console.warn(`Owly send failed: ${reason}`);
                         this._sending = false;
                         this._say(sent ? 'Files sent' : `Could not send: ${reason}`);
-                        Main.notify('Owly', sent ? 'Files sent.' : `Could not send: ${reason}`);
+                        this._notify(sent ? 'Owly · Files sent' : 'Owly · Could not send', sent ? `Sent to ${device.name}.` : reason);
                     });
                 } catch (error) { this._sending = false; this._say(error.message); }
             });
@@ -332,7 +339,6 @@ export default class Owly extends Extension {
             record.proc.send_signal(15);
         }
         this._processes.clear();
-        this._radio = null;
         this._receiver = null;
         for (const id of this._requests.keys()) this._removeRequest(id);
         this._devices.removeAll();

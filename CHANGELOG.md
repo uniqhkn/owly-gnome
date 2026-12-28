@@ -6,6 +6,10 @@
 - Explained in `disable()` why the extension runs on the lock screen.
 - **Open Downloads** starts the file manager asynchronously.
 - Marked `chooser.js` as a standalone GJS script.
+- The file chooser uses `Gtk.FileDialog` instead of the deprecated `Gtk.FileChooserNative`, with the application ID `io.github.uniqhkn.OwlyFileChooser`.
+- "Files received", "Files sent" and "Could not send" notices come from the same Owly notification source as incoming requests.
+- A device reported twice during one search is listed once.
+- Removed an unused field and made Refresh follow the receiver state after a failed search start.
 
 ## 0.3.1
 

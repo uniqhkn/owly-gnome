@@ -148,4 +148,12 @@ app._lockChanged();
 assert.equal(app._button.visible, true);
 app._requests.get(9).section.actions.Accept();
 assert.equal(writes.at(-1), '{"id":9,"accept":true}\n');
+
+// Completion notices use the same Owly source as requests.
+const sourcesBefore = sources.length;
+app._receive({event: 'received', id: 9, paths: ['/tmp/IMG_1.jpg']});
+assert.equal(sources.length, sourcesBefore);
+assert.equal(notifications.at(-1).source, sources.at(-1));
+assert.equal(notifications.at(-1).title, 'Owly · Files received');
+assert.equal(notifications.at(-1).urgency, Urgency.NORMAL);
 console.log('Notification actions and ordered answer checks passed');
