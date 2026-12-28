@@ -15,7 +15,8 @@ import json
 from pathlib import Path
 metadata = json.loads(Path('extension/metadata.json').read_text())
 assert metadata['uuid'] == 'owly-quick-settings@uniqhkn.github.io'
-assert metadata['version'] == 7
+assert 'version' not in metadata, 'extensions.gnome.org sets version itself'
+assert metadata['url'] == 'https://github.com/uniqhkn/owly-gnome'
 assert metadata['session-modes'] == ['user', 'unlock-dialog']
 version = Path('VERSION').read_text().strip()
 assert Path(f'docs/RELEASE-{version}.md').is_file(), f'docs/RELEASE-{version}.md is missing'
