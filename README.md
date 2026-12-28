@@ -52,7 +52,9 @@ gnome-extensions enable owly-quick-settings@uniqhkn.github.io
 
 GNOME remembers the enabled extension across logins. Sharing itself starts off when the extension loads.
 
-**Upgrading from 0.1.0:** the UUID changed from `owly-quick-settings@owly.local` to `owly-quick-settings@uniqhkn.github.io`, so 0.2.0 installs as a new extension instead of updating in place. The installer disables the old one; after logging back in, remove it with `gnome-extensions uninstall owly-quick-settings@owly.local`.
+**Upgrading from 0.1.0:** the UUID changed from `owly-quick-settings@owly.local` to `owly-quick-settings@uniqhkn.github.io`, so 0.2.0 installs as a new extension instead of updating in place. The installer disables the old one. A running GNOME session does not see a new UUID, so after logging back in, enable the extension once with `gnome-extensions enable owly-quick-settings@uniqhkn.github.io`, then remove the old one with `gnome-extensions uninstall owly-quick-settings@owly.local`.
+
+If the tile still does not appear, run `gsettings get org.gnome.shell disable-user-extensions`. GNOME sets it to `true` after a Shell crash, which turns off every user extension, even ones listed as enabled. Set it back with `gsettings set org.gnome.shell disable-user-extensions false`.
 
 To install a release ZIP after setting up the backend:
 
