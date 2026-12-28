@@ -39,7 +39,7 @@ if [[ $shell_version =~ ([0-9]+)\. ]]; then
 else
     fail "Cannot determine GNOME Shell version: $shell_version"
 fi
-(( shell_major >= 45 && shell_major <= 51 )) || fail "Unsupported GNOME Shell target: $shell_version (expected 45–51)."
+(( shell_major >= 46 && shell_major <= 51 )) || fail "Unsupported GNOME Shell target: $shell_version (expected 46–51)."
 printf 'GNOME: %s\n' "$shell_version"
 gjs -c "imports.gi.versions.Gtk = '4.0'; const Gtk = imports.gi.Gtk;" || fail 'GJS cannot load GTK 4.'
 if $desktop_only; then
