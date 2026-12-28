@@ -13,13 +13,13 @@ The Owly JSON interface this frontend uses was merged upstream in [t4t5/owly#128
 - An Owly tile in Quick Settings, available even when sharing is off.
 - Nearby device discovery with refresh that keeps the menu open.
 - A GTK file chooser for sending one or multiple files.
-- Incoming transfer approval and decline, with notifications.
+- Accept or decline incoming transfers from the notification or the menu.
 - Received files in Downloads and an action to open that folder.
 - English labels, bordered device rows, and distinct action colors.
 
 ## Requirements
 
-- GNOME Shell 45–51 are API targets. User testing has been on GNOME 51.1 and 51.2; other versions are not verified.
+- GNOME Shell 46–51 are API targets. User testing has been on GNOME 51.1 and 51.2; other versions are not verified.
 - GJS, GTK 4, and `gnome-extensions`.
 - Supported Owly hardware, daemon, polkit and network configuration.
 - **An Owly CLI with the JSON interface.** Owly 0.5.0 and older do not have it. See [backend setup](docs/BACKEND.md).
@@ -70,7 +70,7 @@ Then log out and back in and enable the extension as above if necessary.
 2. Set the iPhone or iPad AirDrop setting to **Everyone for 10 Minutes** and keep it awake.
 3. Open the tile's arrow and choose **Refresh nearby devices**. Discovery takes up to 15 seconds.
 4. Select a device, choose files, and accept on the receiving device.
-5. For incoming files, choose **Accept** or **Decline** within 15 seconds.
+5. For incoming files, choose **Accept** or **Decline** in the notification, or in the Owly menu, within 15 seconds.
 
 Files go to your XDG Downloads directory, falling back to `~/Downloads`. Links are shown and never opened automatically. Owly cards using exclusive radio mode may disconnect Wi-Fi while sharing is on. Turn sharing off to release the radio.
 

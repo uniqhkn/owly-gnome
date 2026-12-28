@@ -6,6 +6,7 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as QuickSettings from 'resource:///org/gnome/shell/ui/quickSettings.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import * as MessageTray from 'resource:///org/gnome/shell/ui/messageTray.js';
 
 // Normal menu items emit activate, which closes their parent menu.
 // Refresh is an inline action: handle activation without emitting that signal.
@@ -152,12 +153,11 @@ export default class Owly extends Extension {
             section.addMenuItem(new PopupMenu.PopupMenuItem(`${event.sender}: ${event.items.join(', ')}`.slice(0, 220), {reactive: false}));
             section.addAction('Accept', () => this._answer(event.id, true)).add_style_class_name('owly-accept');
             section.addAction('Decline', () => this._answer(event.id, false)).add_style_class_name('owly-decline');
-            this._requests.set(event.id, section);
             this._incoming.addMenuItem(section);
-            Main.notify('Owly · Incoming files', `${event.sender} wants to send files. Respond in the Owly menu within 15 seconds.`);
+            const request = {section, notification: null};
+            this._requests.set(event.id, request);
+            request.notification = this._notifyRequest(event);
             this._say('Waiting for your approval');
-            Main.panel.statusArea.quickSettings.menu.open();
-            this._button.menu.open();
         } else if (event.event === 'withdrawn') {
             this._removeRequest(event.id);
             this._say('Incoming request expired or was withdrawn');
@@ -174,20 +174,78 @@ export default class Owly extends Extension {
         }
     }
 
-    _removeRequest(id) {
-        this._requests.get(id)?.destroy();
-        this._requests.delete(id);
+    // CRITICAL: the banner opens expanded with its buttons, has no timeout and
+    // also shows in Do Not Disturb, so we must close it when the request ends.
+    _notifyRequest(event) {
+        try {
+            if (!this._source) {
+                this._source = new MessageTray.Source({title: 'Owly', iconName: 'folder-send-symbolic'});
+                this._source.connect('destroy', () => { this._source = null; });
+                Main.messageTray.add(this._source);
+            }
+            const notification = new MessageTray.Notification({
+                source: this._source,
+                title: 'Owly · Incoming files',
+                body: `${event.sender} wants to send ${event.items.join(', ')}`.slice(0, 220),
+                urgency: MessageTray.Urgency.CRITICAL,
+            });
+            // Shell destroys a non-resident notification after its action runs.
+            notification.addAction('Accept', () => this._answer(event.id, true, true));
+            notification.addAction('Decline', () => this._answer(event.id, false, true));
+            notification.connect('destroy', () => {
+                const request = this._requests.get(event.id);
+                if (request?.notification === notification) request.notification = null;
+            });
+            this._source.addNotification(notification);
+            return notification;
+        } catch (error) {
+            console.error(error);
+            return null;
+        }
+    }
+
+    // fromNotification: Shell closes that notification itself after the action.
+    _removeRequest(id, fromNotification = false) {
+        const request = this._requests.get(id);
+        if (request) {
+            this._requests.delete(id);
+            request.section.destroy();
+            if (!fromNotification) request.notification?.destroy(MessageTray.NotificationDestroyedReason.EXPIRED);
+        }
         this._emptyIncoming.visible = this._requests.size === 0;
     }
 
-    _answer(id, accept) {
+    _answer(id, accept, fromNotification = false) {
         if (!this._receiver || !this._requests.has(id)) return;
-        try {
-            const bytes = new TextEncoder().encode(`${JSON.stringify({id, accept})}\n`);
-            this._receiver.proc.get_stdin_pipe().write_all(bytes, null);
-            this._removeRequest(id);
-            this._say(accept ? 'Receiving files…' : 'Request declined');
-        } catch (error) { this._say(error.message); }
+        this._removeRequest(id, fromNotification);
+        this._say(accept ? 'Receiving files…' : 'Request declined');
+        this._write(this._receiver, `${JSON.stringify({id, accept})}\n`);
+    }
+
+    // One async write at a time: GIO refuses a second pending operation on a
+    // stream. Each decision is one line under PIPE_BUF, so the pipe takes it whole.
+    _write(record, line) {
+        record.queue ??= [];
+        record.queue.push(line);
+        if (record.writing) return;
+        const next = () => {
+            const text = record.queue.shift();
+            record.writing = text !== undefined && !record.stopped;
+            if (!record.writing) return;
+            const bytes = new GLib.Bytes(new TextEncoder().encode(text));
+            record.proc.get_stdin_pipe().write_bytes_async(bytes, GLib.PRIORITY_DEFAULT, record.cancel, (stream, result) => {
+                try {
+                    stream.write_bytes_finish(result);
+                } catch (error) {
+                    record.queue.length = 0;
+                    record.writing = false;
+                    if (!record.cancel.is_cancelled()) this._say(`Could not answer: ${error.message}`);
+                    return;
+                }
+                next();
+            });
+        };
+        next();
     }
 
     _browse() {
@@ -278,6 +336,8 @@ export default class Owly extends Extension {
     disable() {
         this._alive = false;
         this._stop();
+        this._source?.destroy();
+        this._source = null;
         this._button.destroy();
         this._indicator.destroy();
         this._indicator = null;

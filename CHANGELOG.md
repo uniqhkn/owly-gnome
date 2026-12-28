@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Incoming requests show a notification with **Accept** and **Decline**. It uses critical urgency, so the buttons show without hovering and it also appears in Do Not Disturb; it closes when the request is answered, withdrawn or times out.
+- Incoming requests no longer open the Quick Settings menu by themselves. Accept and Decline remain in the menu.
+- Answers are written to the receiver asynchronously and one at a time, instead of with a blocking write on the Shell's main loop.
+- Dropped GNOME Shell 45, whose notification API differs; 46–51 remain targets.
+
 ## 0.2.0
 
 - Pinned the backend to the upstream merge of the JSON interface (t4t5/owly#128) and removed the local patch.

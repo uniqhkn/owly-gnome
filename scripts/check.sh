@@ -6,6 +6,7 @@ for script in scripts/*.sh; do bash -n "$script"; done
 node --input-type=module --check < extension/extension.js
 node --input-type=module --check < extension/chooser.js
 node tests/process.mjs
+node tests/notification.mjs
 python3 tests/installer.py
 python3 tests/backend.py
 python3 tests/draft.py
