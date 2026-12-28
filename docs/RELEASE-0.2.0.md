@@ -4,7 +4,14 @@ The Owly JSON interface this frontend needs is now part of upstream Owly ([t4t5/
 
 ## Upgrading from 0.1.0
 
-The extension UUID changed from `owly-quick-settings@owly.local` to `owly-quick-settings@uniqhkn.github.io`, so 0.2.0 installs as a new extension rather than updating the old one in place. Turn sharing off, run `./scripts/install.sh`, then log out and back in. The installer disables the old extension; remove it afterward with `gnome-extensions uninstall owly-quick-settings@owly.local`.
+The extension UUID changed from `owly-quick-settings@owly.local` to `owly-quick-settings@uniqhkn.github.io`, so 0.2.0 installs as a new extension rather than updating the old one in place.
+
+1. Turn sharing off and run `./scripts/install.sh`. It disables the old extension.
+2. Log out and back in. A running GNOME session does not see a new UUID, so the installer cannot enable it yet.
+3. Enable it once: `gnome-extensions enable owly-quick-settings@uniqhkn.github.io`.
+4. Remove the old extension: `gnome-extensions uninstall owly-quick-settings@owly.local`.
+
+If the tile still does not appear, run `gsettings get org.gnome.shell disable-user-extensions`. GNOME sets it to `true` after a Shell crash, which turns off every user extension, even ones listed as enabled. Set it back with `gsettings set org.gnome.shell disable-user-extensions false`.
 
 Owly release 0.5.0 and older do not have `--json`. If a distribution package update installs one of them over this backend, the extension stops with `unexpected argument '--json'`. Rerun setup, or install an Owly release that includes #128 once one exists.
 
