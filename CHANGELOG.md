@@ -10,6 +10,7 @@
 - The file chooser uses `Gtk.FileDialog` instead of the deprecated `Gtk.FileChooserNative`, with the application ID `io.github.uniqhkn.OwlyFileChooser`.
 - "Files received", "Files sent" and "Could not send" notices come from the same Owly notification source as incoming requests.
 - A device reported twice during one search is listed once.
+- Send failures are shown as plain sentences: a declined transfer, and a device that did not answer (with a hint to unlock it and turn AirDrop on). Other errors lose the `owly:` prefix; the full reason is still logged.
 - The Quick Settings tile, its menu header and Owly notifications use the Owly symbolic icon instead of the generic folder icon.
 - Removed an unused field and made Refresh follow the receiver state after a failed search start.
 
