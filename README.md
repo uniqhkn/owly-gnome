@@ -24,7 +24,7 @@ The Owly JSON interface this frontend uses was merged upstream in [t4t5/owly#128
 ## Requirements
 
 - GNOME Shell 46–51 are API targets. User testing has been on GNOME 51.1 and 51.2; other versions are not verified.
-- GJS, GTK 4, and `gnome-extensions`.
+- GJS, GTK 4.10 or newer, and `gnome-extensions`.
 - Supported Owly hardware, daemon, polkit and network configuration.
 - **An Owly CLI with the JSON interface.** Owly 0.5.0 and older do not have it. See [backend setup](docs/BACKEND.md).
 
@@ -107,7 +107,7 @@ The initial user reported successful transfers in both directions with iPhone an
 
 Packaging writes the extension ZIP and a versioned source archive into `dist/`. These files are ignored by Git. The release version is in `VERSION`. `metadata.json` has no integer `version`: extensions.gnome.org assigns it.
 
-See [changes](CHANGELOG.md), [CLI interface](docs/CLI.md), [contribution notes](CONTRIBUTING.md) and [release notes](docs/RELEASE-0.3.1.md).
+See [changes](CHANGELOG.md), [CLI interface](docs/CLI.md), [contribution notes](CONTRIBUTING.md) and [release notes](docs/RELEASE-0.4.0.md).
 
 ## Attribution and status
 
