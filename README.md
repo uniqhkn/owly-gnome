@@ -10,7 +10,7 @@ The Owly JSON interface this frontend uses was merged upstream in [t4t5/owly#128
 
 **Will it work on my Wi-Fi card?** It depends on the card, not on GNOME. Check Owly's [supported hardware](https://github.com/t4t5/owly#supported-hardware) table, and run `owly doctor` once Owly is installed. This frontend is used daily with an Intel AX201 (`8086:06f0`), which is not in that table yet.
 
-<p align="center"><img src="docs/demo.gif" width="382" alt="Owly in GNOME Quick Settings: turning sharing on, finding an iPhone, and accepting an incoming photo"></p>
+<p align="center"><img src="docs/demo.gif" width="800" alt="Owly in GNOME Quick Settings: turning sharing on, finding an iPhone, sending a photo, and accepting an incoming one from the notification"></p>
 
 ## Features
 
