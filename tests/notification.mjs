@@ -156,4 +156,13 @@ assert.equal(sources.length, sourcesBefore);
 assert.equal(notifications.at(-1).source, sources.at(-1));
 assert.equal(notifications.at(-1).title, 'Owly · Files received');
 assert.equal(notifications.at(-1).urgency, Urgency.NORMAL);
+
+// Send failures read as sentences; unknown errors lose only the CLI prefix.
+const sendFailure = vm.runInContext('sendFailure', context);
+assert.equal(sendFailure("Jane's iPhone", 'declined'), "Jane's iPhone declined the files.");
+assert.match(sendFailure("Jane's iPhone", 'owly: no AWDL peer answered as "3e70810ab100"; "Jane’s iPhone" did'), /^Jane's iPhone did not answer\./);
+assert.match(sendFailure("Jane's iPhone", 'owly: no AWDL peer answered /Discover; is the receiver unlocked, with AirDrop on?'), /did not answer/);
+assert.match(sendFailure("Jane's iPhone", 'owly: no such receiver found'), /did not answer/);
+assert.equal(sendFailure("Jane's iPhone", 'failed: upload rejected'), 'failed: upload rejected');
+assert.equal(sendFailure("Jane's iPhone", 'owly: radio busy'), 'radio busy');
 console.log('Notification actions and ordered answer checks passed');

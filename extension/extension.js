@@ -22,6 +22,15 @@ class RefreshMenuItem extends PopupMenu.PopupMenuItem {
     }
 });
 
+// Turns `owly send` outcomes and errors into text for the menu and
+// notifications. The raw reason still goes to the log.
+function sendFailure(name, reason) {
+    if (reason === 'declined') return `${name} declined the files.`;
+    if (/no AWDL peer answered|no such receiver found/.test(reason))
+        return `${name} did not answer. Check that it is unlocked, awake and has AirDrop on, then try again.`;
+    return reason.replace(/^owly: /, '');
+}
+
 export default class Owly extends Extension {
     enable() {
         this._alive = true;
@@ -321,9 +330,10 @@ export default class Owly extends Extension {
                     }, (sent, error) => {
                         const reason = outcome && outcome !== 'delivered' ? outcome : error || 'The sender exited without details';
                         if (!sent) console.warn(`Owly send failed: ${reason}`);
+                        const message = sent ? `Sent to ${device.name}.` : sendFailure(device.name, reason);
                         this._sending = false;
-                        this._say(sent ? 'Files sent' : `Could not send: ${reason}`);
-                        this._notify(sent ? 'Owly · Files sent' : 'Owly · Could not send', sent ? `Sent to ${device.name}.` : reason);
+                        this._say(sent ? 'Files sent' : `Could not send: ${message}`);
+                        this._notify(sent ? 'Owly · Files sent' : 'Owly · Could not send', message);
                     });
                 } catch (error) { this._sending = false; this._say(error.message); }
             });
