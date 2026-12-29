@@ -1,17 +1,18 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - Added a logo (`docs/logo/`): the colour logo, a 16 px symbolic icon and a GitHub social preview image.
 - Replaced the README demo with a new recording: the Owly icon, sending a photo, and accepting an incoming one from the notification.
+- The README points to Owly's supported-hardware table and `owly doctor` near the top.
 - Prepared the extension for extensions.gnome.org review: removed the deprecated integer `version` from `metadata.json` (the site assigns it), added `url`, and described the Owly backend requirement in the description.
 - Explained in `disable()` why the extension runs on the lock screen.
 - **Open Downloads** starts the file manager asynchronously.
 - Marked `chooser.js` as a standalone GJS script.
-- The file chooser uses `Gtk.FileDialog` instead of the deprecated `Gtk.FileChooserNative`, with the application ID `io.github.uniqhkn.OwlyFileChooser`.
-- "Files received", "Files sent" and "Could not send" notices come from the same Owly notification source as incoming requests.
+- The file chooser uses `Gtk.FileDialog` instead of the deprecated `Gtk.FileChooserNative`, with the application ID `io.github.uniqhkn.OwlyFileChooser`. This needs GTK 4.10 or newer.
+- "Files received", "Files sent" and "Could not send" notices come from the same Owly notification source as incoming requests. "Files sent" names the device.
 - A device reported twice during one search is listed once.
-- Send failures are shown as plain sentences: a declined transfer, and a device that did not answer (with a hint to unlock it and turn AirDrop on). Other errors lose the `owly:` prefix; the full reason is still logged.
+- Send failures are shown as plain sentences: a declined transfer, and a device that did not answer (with a hint to unlock it and turn AirDrop on). Other errors lose the `owly:` prefix. The original reason is written to the log.
 - The Quick Settings tile, its menu header and Owly notifications use the Owly symbolic icon instead of the generic folder icon.
 - Removed an unused field and made Refresh follow the receiver state after a failed search start.
 
