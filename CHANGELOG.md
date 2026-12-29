@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Added a logo (`docs/logo/`): the colour logo, a 16 px symbolic icon and a GitHub social preview image.
+- Replaced the README demo with a new recording: the Owly icon, sending a photo, and accepting an incoming one from the notification.
 - Prepared the extension for extensions.gnome.org review: removed the deprecated integer `version` from `metadata.json` (the site assigns it), added `url`, and described the Owly backend requirement in the description.
 - Explained in `disable()` why the extension runs on the lock screen.
 - **Open Downloads** starts the file manager asynchronously.
